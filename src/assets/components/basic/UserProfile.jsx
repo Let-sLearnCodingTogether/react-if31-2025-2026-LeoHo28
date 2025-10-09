@@ -10,8 +10,9 @@ export default function UserProfile(
         <img src={avatar} className="rounded-full size-10" alt={username}/>
         </div>
     <div>
-        <div className="font-bold capitalize">{username}</div>
-        <div className="text-xs italic">{email}</div>
-    </div>
+         <div className="font-bold capitalize">{username}</div>
+         <div className="text-xs italic">{email}</div>
+         <div></div>
+        </div>
     </div>
 }

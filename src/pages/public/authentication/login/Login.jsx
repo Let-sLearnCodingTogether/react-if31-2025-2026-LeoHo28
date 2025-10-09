@@ -1,19 +1,33 @@
-import Logo from "../../../../assets/components/logo/logo";
+import { useState } from "react"
+export default function Login() {
+    const [form, setForm] = useState({
+        email : "",
+        password : ""
+    })
 
-export default function Login(){
-    return <div className="grid min-h-screen grid-cols-1 md:grid-cols-2">
-        <div className="hiden bg-image p-5 md:block">
-            <div className="flex flex-col h-full justify-between">
-                <div className="flex items-center space-x-3">
-                    <Logo/>
-                    <div className="font-semibold text-2xl text-white tracking-tight">
-                        Kunang kunang
-                    </div>
-                </div>
-            </div>
-            <div className="font-semibold text-center text-white">
-                &copy; 2025 kunang kunang
-            </div>
-        </div>
+    const handleFormChange = (event) => {
+        const {name, value} = event.target
+
+        setForm({
+            ...form,
+            [name] : value
+        })
+    }
+    const handleLogin = async (event) => {
+        event.preventeDefault()
+
+        const response = await http.post("/login", form)
+        console.log(response);
+    }
     
+
+
+    return <div>
+    <form onSubmit={{handleLogin}}>
+        {JSON.stringify(form)}
+        <Input type ="email" name="email" value={form.email} onChange={handleFormChange} placeholder="Email"/>
+        <Input type ="password" name="password" value={form.password} onChange={handleFormChange} placeholder="Password"/>
+    <button type="submit">Login</button>
+    </form>
+    </div>
 }

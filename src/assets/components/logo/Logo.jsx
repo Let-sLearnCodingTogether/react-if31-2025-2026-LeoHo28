@@ -4,6 +4,6 @@ export default function Logo(
     }
 ){
     return <div>
-        <img src={logo} className="roundedrounded-full size-10" alt={logo} />
+        <img src={logo} alt={logo} className="roundedrounded-full size-10"  />
     </div>
 }
